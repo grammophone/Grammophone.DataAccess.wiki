@@ -72,7 +72,7 @@ private void AddAlbumsToNewGenre(string genreName, IEnumerable<Album> albums)
 }
 ```
 
-The method `AddAlbumsNewToGenre` will run in a single transaction. If any of the calls to `AddAlbum` in it
+The method `AddAlbumsToNewGenre` will run in a single transaction. If any of the calls to `AddAlbum` in it
 raises an exception, the whole unit of work will roll back.
 
 Concrete implementations may provide any of the following two variations for implementing nesting transactions,
