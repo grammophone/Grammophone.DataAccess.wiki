@@ -18,7 +18,8 @@ private void AddAlbum(Album album)
   using (var transaction = this.DomainContainer.BeginTransaction())
   {
     bool albumAlreadyAdded =
-      this.DomainContainer.Albums.Any(a => a.ArtistID == album.artistID && album.Name == a.Name);
+      this.DomainContainer.Albums.Any(
+        a => a.ArtistID == album.artistID && album.Name == a.Name);
 
     if (albumAlreadyAdded)
       throw new LogicException(
@@ -43,13 +44,18 @@ frameworks. This permits building higher blocks of transactional works around `I
 Thus we can define a method which uses the `AddAlbum` method several times but running in a single transaction:
 
 ```C#
-private void AddAlbumsToGenre(string genreName, IEnumerable<Album> albums)
+private void AddAlbumsToNewGenre(string genreName, IEnumerable<Album> albums)
 {
   if (genreName == null) throw new ArgumentNullException(nameof(genreName));
   if (albums == null) throw new ArgumentNullException(nameof(albums));
 
   using (var transaction = this.DomainContainer.Begintransaction())
   {
+    bool genreAlreadyExists = this.DomainContainer.Genres.Any(g => g.Name == genreName);
+
+    if (genreAlreadyExists)
+      throw new LogicException($"The genre `{genreName}' already exists.");
+
     var genre = this.DomainContainer.Genres.Create();
     this.DomainContainer.Genres.Add(genre);
 
